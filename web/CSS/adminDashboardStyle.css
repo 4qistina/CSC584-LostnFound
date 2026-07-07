@@ -1,0 +1,444 @@
+/* Created on : May 29, 2026, 4:11 PM
+   Author     : Admin Dashboard Full-Width Realignment Sync
+*/
+
+/* ================= GLOBAL RESETS & THEME ================= */
+* { 
+    margin: 0; 
+    padding: 0; 
+    box-sizing: border-box; 
+}
+
+body {
+    font-family: 'Roboto', sans-serif;
+    background-color: #f0f8ff; /* Matches student dashboard background color */
+    min-height: 100vh;
+    padding: 30px;            /* Matches student dashboard body padding */
+    color: #1f2937;              
+}
+
+/* Changed to match the full-width expanding layout structure of the student dashboard */
+.main-content {
+    width: 100%;
+    margin: 0 auto;
+    padding: 25px 0 0 0;      /* Removes narrow restrictive container bounds */
+}
+
+/* ================= USER GREETING HEADER ================= */
+.greeting { 
+    margin-bottom: 35px; 
+}
+
+.greeting h2 {
+    font-size: 32px; 
+    font-weight: 700;
+    color: #111827; 
+    letter-spacing: -0.5px;
+    margin-bottom: 4px;
+}
+
+.greeting p { 
+    font-size: 14px; 
+    color: #6b7280; 
+}
+
+/* ================= STATS CARDS GRID ================= */
+.stats-row {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 25px;                /* Matches the 25px spacing gap from your student row */
+    margin-bottom: 35px;
+}
+
+.stat-card {
+    background: rgba(255, 255, 255, 0.8);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid #e5e7eb; /* Soft boundary colors synced from student board */
+    border-radius: 24px;       /* Sleek, uniform curved corners */
+    padding: 24px;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.06);
+}
+
+.stat-card:hover {
+    transform: translateY(-6px);
+}
+
+.stat-icon-wrap {
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    margin-bottom: 12px;
+}
+.stat-icon-wrap.lost { background: rgba(78, 159, 209, 0.12); color: #2a80b9; }
+.stat-icon-wrap.found { background: rgba(116, 194, 160, 0.12); color: #2e8a65; }
+.stat-icon-wrap.pending { background: rgba(240, 184, 106, 0.15); color: #b8710a; }
+.stat-icon-wrap.critical { background: rgba(46, 138, 101, 0.1); color: #2e8a65; }
+
+.stat-number {
+    font-size: 32px; 
+    font-weight: 700;
+    color: #111827; 
+    line-height: 1;
+    margin-bottom: 8px;
+}
+
+.stat-label {
+    font-size: 12px; 
+    text-transform: uppercase;
+    letter-spacing: 0.5px; 
+    color: #6b7280; 
+    font-weight: 700;
+}
+
+/* ================= MULTI-COLUMN LAYOUT STRUCTURE ================= */
+.dashboard-split-layout {
+    display: grid;
+    grid-template-columns: 1.7fr 1.3fr; /* Balanced proportions for widgets across full screen width */
+    gap: 25px;
+    align-items: start;
+    margin-bottom: 25px;
+}
+
+.side-widgets-pane {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.card {
+    background: rgba(255, 255, 255, 0.8);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid #e5e7eb;
+    border-radius: 24px;
+    padding: 32px;            /* Standardized inner paddings from student card component */
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.06);
+}
+
+.card-title {
+    font-size: 15px; 
+    font-weight: 700;
+    color: #6b7280;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 24px;
+    display: flex; 
+    align-items: center; 
+    gap: 10px;
+}
+
+.card-title i { 
+    color: #111827; 
+    font-size: 16px; 
+}
+
+/* ================= RECENT REPORT LISTS ================= */
+.report-list { 
+    display: flex; 
+    flex-direction: column; 
+    gap: 14px; 
+}
+
+.report-item {
+    display: flex; 
+    gap: 20px; 
+    align-items: flex-start;
+    background: #f9fafb;
+    border: 1px solid #f1f5f9;
+    border-radius: 18px;
+    padding: 18px 20px;
+    transition: all 0.25s ease;
+}
+
+.report-item:hover { 
+    background: #f3f4f6; 
+    transform: translateX(4px);
+}
+
+.report-emoji { 
+    font-size: 24px; 
+    flex-shrink: 0; 
+    line-height: 1; 
+}
+
+.report-details { 
+    flex: 1; 
+    min-width: 0; 
+}
+
+.report-header {
+    display: flex; 
+    justify-content: space-between;
+    align-items: center; 
+    flex-wrap: wrap; 
+    gap: 8px;
+    margin-bottom: 4px;
+}
+
+.item-name { 
+    font-weight: 700; 
+    font-size: 15px; 
+    color: #111827; 
+}
+
+/* ================= METADATA LABELS & BADGES ================= */
+.badge {
+    padding: 7px 14px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+}
+
+.badge.lost { 
+    background: #f3e8ff;
+    color: #7c3aed; 
+}
+
+.badge.found { 
+    background: #d1fae5;
+    color: #059669; 
+}
+
+.report-meta {
+    font-size: 13px; 
+    color: #6b7280;
+    display: flex; 
+    gap: 16px; 
+    flex-wrap: wrap; 
+    margin-bottom: 10px;
+}
+
+.report-meta span {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.report-meta i { 
+    color: #6b7280; 
+}
+
+.report-desc { 
+    color: #4b5563;
+    line-height: 1.7;
+    font-size: 14px;
+}
+
+/* ================= GRAPHICAL DYNAMIC BAR CHART ================= */
+.chart-body {
+    display: flex;
+    align-items: flex-end;
+    gap: 8px;
+    height: 160px;
+    padding-bottom: 25px;
+    position: relative;
+    margin-top: 15px;
+}
+
+.chart-body::after {
+    content: '';
+    position: absolute;
+    bottom: 25px; 
+    left: 0; 
+    right: 0;
+    height: 1px;
+    background: #e5e7eb;
+}
+
+.chart-col {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    height: 100%;
+    justify-content: flex-end;
+    position: relative;
+    min-width: 0;
+}
+
+.bars { 
+    display: flex; 
+    gap: 6px; 
+    align-items: flex-end; 
+    margin-bottom: 28px; 
+    width: 100%;
+    justify-content: center;
+    position: relative;
+    height: 100%;
+}
+
+.bar {
+    width: 12px;
+    border-radius: 4px 4px 1px 1px;
+    transition: opacity 0.2s;
+    min-height: 4px;
+    cursor: pointer;
+    z-index: 1;
+}
+
+.bar.lost { background: #7c3aed; } /* Coordinated brand colors */
+.bar.found { background: #a78bfa; }
+.bar:hover { opacity: 0.75; }
+
+/* Return Rate Target Layer Overlay Elements */
+.rate-indicator-wrapper {
+    position: absolute;
+    left: 0;
+    right: 0;
+    display: flex;
+    justify-content: center;
+    z-index: 2;
+    pointer-events: none;
+    transition: all 0.3s ease;
+}
+
+.rate-pill {
+    background: #059669;
+    color: #ffffff;
+    font-size: 9px;
+    font-weight: 700;
+    padding: 2px 5px;
+    border-radius: 6px;
+    box-shadow: 0 2px 6px rgba(5, 150, 105, 0.3);
+    pointer-events: auto;
+}
+
+.day-lbl {
+    font-size: 11px;
+    font-weight: 600;
+    color: #6b7280;
+    position: absolute;
+    bottom: 2px;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+.chart-legend {
+    display: flex;
+    gap: 15px;
+    margin-top: 15px;
+    font-size: 11px;
+    font-weight: 600;
+    color: #6b7280;
+    flex-wrap: wrap;
+}
+
+.legend-dot {
+    display: inline-block;
+    width: 10px;
+    height: 10px;
+    border-radius: 3px;
+    margin-right: 6px;
+}
+.legend-dot.lost { background: #7c3aed; }
+.legend-dot.found { background: #a78bfa; }
+.legend-dot.rate { background: #059669; }
+
+/* ================= CATEGORY DISTRIBUTION PROGRESS LINES ================= */
+.category-distribution-list {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.cat-progress-item {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.cat-progress-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.cat-name {
+    color: #111827;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.cat-name i {
+    color: #6b7280;
+    font-size: 12px;
+    width: 14px;
+}
+
+.cat-percentage {
+    color: #6b7280;
+}
+
+.cat-progress-track {
+    width: 100%;
+    height: 7px;
+    background: #f3f4f6;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.cat-progress-bar {
+    height: 100%;
+    border-radius: 10px;
+}
+
+.cat-progress-bar.color-electronics { background: #7c3aed; }
+.cat-progress-bar.color-keys        { background: #059669; }
+.cat-progress-bar.color-cards       { background: #f59e0b; }
+.cat-progress-bar.color-bags        { background: #9ca3af; }
+
+/* ================= FOOTER CONTROL ================= */
+footer {
+    text-align: center; 
+    font-size: 13px;
+    color: #6b7280;
+    border-top: 1px solid #e5e7eb;
+    padding-top: 24px; 
+    margin-top: 35px;
+}
+
+/* ================= RESPONSIVE DESIGN ================= */
+@media (max-width: 1024px) {
+    .dashboard-split-layout {
+        grid-template-columns: 1fr;
+    }
+    .stats-row {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 768px) {
+    body {
+        padding: 20px;
+    }
+    .stats-row {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+    }
+}
+
+@media (max-width: 560px) {
+    .stats-row { 
+        grid-template-columns: 1fr; 
+        gap: 12px; 
+    }
+    .report-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 4px;
+    }
+    .card {
+        padding: 22px;
+    }
+}

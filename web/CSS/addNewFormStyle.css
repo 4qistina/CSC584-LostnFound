@@ -1,0 +1,323 @@
+/* ==========================================================================
+   1. RESET & CORE STYLES
+   ========================================================================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Roboto', sans-serif;
+    background-color: #f0f8ff; 
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 30px;
+    color: #1f2937;
+}
+
+/* ==========================================================================
+   2. CONTAINER SETTINGS
+   ========================================================================== */
+.form-container {
+    width: 100%;
+    max-width: 850px; 
+    margin: 40px auto;
+    background: rgba(255, 255, 255, 0.8);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid #e5e7eb;
+    border-radius: 24px;
+    padding: 40px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.06);
+}
+
+.form-header {
+    margin-bottom: 32px;
+}
+
+.form-header h1 {
+    font-size: 26px;
+    font-weight: 700;
+    color: #111827;
+    margin-bottom: 6px;
+}
+
+.form-header p {
+    color: #6b7280;
+    font-size: 14px;
+}
+
+/* ==========================================================================
+   3. THE GRID LAYOUT SYSTEM
+   ========================================================================== */
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 22px;
+}
+
+.form-group.full-width {
+    grid-column: span 2;
+}
+
+.form-group label {
+    font-size: 13px;
+    font-weight: 600;
+    color: #4b5563;
+    margin-bottom: 8px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+/* Standard Height Wrappers */
+.input-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+    background: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-radius: 14px;
+    height: 52px;
+    padding: 0 16px;
+    transition: all 0.3s ease;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.02);
+}
+
+/* Textarea Customized Height Wrapper */
+.textarea-wrapper {
+    position: relative;
+    display: flex;
+    background: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-radius: 14px;
+    padding: 14px 16px;
+    transition: all 0.3s ease;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.02);
+}
+
+/* Icon Alignment and Aesthetics */
+.input-wrapper i,
+.textarea-wrapper i {
+    color: #9ca3af;
+    font-size: 16px;
+    flex-shrink: 0;
+}
+
+.textarea-wrapper i {
+    margin-top: 3px;
+}
+
+/* Inputs Unstyling to fit seamlessly in wrappers */
+.input-wrapper input,
+.input-wrapper select,
+.textarea-wrapper textarea {
+    width: 100%;
+    border: none;
+    outline: none;
+    background: transparent;
+    padding-left: 12px;
+    font-size: 14px;
+    color: #111827;
+    font-weight: 500;
+    font-family: inherit;
+}
+
+.file-wrapper input[type="file"] {
+    padding-top: 13px;
+    cursor: pointer;
+}
+
+.textarea-wrapper textarea {
+    resize: none;
+}
+
+/* Interactive Focus States */
+.input-wrapper:focus-within,
+.textarea-wrapper:focus-within {
+    border-color: #7c3aed;
+    box-shadow: 0 0 0 4px rgba(124, 58, 237, 0.15);
+    background: #ffffff;
+}
+
+/* ==========================================================================
+   4. INTERACTIVE COMPONENTS (RADIO CARDS)
+   ========================================================================== */
+.radio-group {
+    display: flex;
+    gap: 16px;
+    width: 100%;
+}
+
+.radio-option {
+    flex: 1;
+    cursor: pointer;
+    position: relative;
+}
+
+.radio-option input[type="radio"] {
+    position: absolute;
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+
+.custom-radio-card {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: #f8fafc;
+    border: 1.5px solid #e2e8f0;
+    padding: 15px 18px;
+    border-radius: 14px;
+    font-size: 14px;
+    font-weight: 500;
+    color: #475569;
+    transition: all 0.25s ease;
+}
+
+.custom-radio-card i {
+    font-size: 15px;
+    color: #9ca3af;
+}
+
+.radio-indicator {
+    width: 18px;
+    height: 18px;
+    border: 1.5px solid #cbd5e1;
+    border-radius: 50%;
+    background: white;
+    position: relative;
+    flex-shrink: 0;
+    transition: all 0.2s ease;
+}
+
+.radio-option:hover .custom-radio-card {
+    border-color: #cbd5e1;
+    background: #f1f5f9;
+}
+
+.radio-option input[type="radio"]:checked + .custom-radio-card {
+    border-color: #7c3aed;
+    background: #f5f3ff;
+    color: #6d28d9;
+    font-weight: 600;
+}
+
+.radio-option input[type="radio"]:checked + .custom-radio-card i {
+    color: #7c3aed;
+}
+
+.radio-option input[type="radio"]:checked + .custom-radio-card .radio-indicator {
+    border-color: #7c3aed;
+    background: #7c3aed;
+}
+
+.radio-option input[type="radio"]:checked + .custom-radio-card .radio-indicator::after {
+    content: '';
+    position: absolute;
+    width: 6px;
+    height: 6px;
+    background: white;
+    border-radius: 50%;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+/* ==========================================================================
+   5. FORM ACTION LAYOUT FOOTER
+   ========================================================================== */
+.form-actions {
+    display: flex;
+    justify-content: center; /* Changed from flex-end to center */
+    gap: 15px;
+    margin-top: 35px;
+    width: 100%;
+}
+
+.submit-btn,
+.cancel-btn {
+    height: 50px;
+    padding: 0 28px;
+    border: none;
+    border-radius: 14px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    transition: all 0.3s ease;
+    text-decoration: none;
+    flex: 0 1 auto; /* Prevents buttons from stretching unnecessarily */
+    min-width: 160px; /* Gives them a nice, balanced uniform width */
+}
+
+.submit-btn {
+    background: #111827;
+    color: white;
+    box-shadow: 0 4px 12px rgba(17, 24, 39, 0.15);
+}
+
+.submit-btn:hover {
+    background: black;
+    transform: translateY(-2px);
+}
+
+.cancel-btn {
+    background: #f3f4f6;
+    color: #111827;
+}
+
+.cancel-btn:hover {
+    background: #e5e7eb;
+    transform: translateY(-2px);
+}
+
+/* ==========================================================================
+   6. RESPONSIVE MEDIA QUERIES
+   ========================================================================== */
+@media (max-width: 768px) {
+    body {
+        padding: 20px;
+    }
+
+    .form-container {
+        padding: 25px 20px;
+        border-radius: 20px;
+        margin: 15px auto;
+    }
+
+    .form-grid {
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+    
+    .form-group.full-width {
+        grid-column: span 1;
+    }
+    
+    .radio-group {
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .form-actions {
+        flex-direction: column-reverse;
+        gap: 12px;
+    }
+    
+    .submit-btn, .cancel-btn {
+        width: 100%;
+    }
+}

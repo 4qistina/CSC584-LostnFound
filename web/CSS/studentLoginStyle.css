@@ -1,0 +1,193 @@
+/* ================= GLOBAL ================= */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Roboto', sans-serif;
+    background-color: #f0f6fa;
+    min-height: 100vh;
+    padding: 30px;
+    color: #1f2937;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* ================= CONTAINER ================= */
+.container {
+    width: 100%;
+    max-width: 450px; /* Slimmer card width suited perfectly for a login window */
+}
+
+/* ================= CARD (Frosted Glass Style) ================= */
+.register-card {
+    background: rgba(255, 255, 255, 0.85);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid #e2e8f0;
+    border-radius: 24px;
+    padding: 40px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.04);
+}
+
+/* ================= COMPACT BACK LINK ELEMENT ================= */
+.back-home-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: #64748b;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 500;
+    margin-bottom: 24px;
+    transition: color 0.2s ease;
+}
+
+.back-home-link:hover {
+    color: #1e3a8a; /* Changes to brand blue on hover */
+}
+
+/* ================= HEADER ================= */
+.register-header {
+    margin-bottom: 32px;
+}
+
+.register-header h2 {
+    font-size: 28px;
+    font-weight: 700;
+    color: #111827;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 8px;
+}
+
+.register-header h2 i {
+    color: #1e3a8a; /* Unified to brand Dark Blue */
+}
+
+.register-header p {
+    color: #64748b;
+    font-size: 14px;
+}
+
+/* ================= FORM LAYOUT ================= */
+.form-grid.single-column {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+}
+
+/* LABEL Styling */
+label {
+    font-size: 12px;
+    font-weight: 700;
+    color: #64748b;
+    margin-bottom: 8px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+/* INPUT BOX CONTAINER */
+.input-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+    background: #ffffff;
+    border: 1px solid #cbd5e1;
+    border-radius: 12px;
+    height: 52px;
+    padding: 0 16px;
+    transition: all 0.2s ease;
+}
+
+.input-wrapper i {
+    color: #94a3b8;
+    font-size: 16px;
+}
+
+.input-wrapper input {
+    width: 100%;
+    border: none;
+    outline: none;
+    background: transparent;
+    padding-left: 12px;
+    font-size: 14px;
+    color: #111827;
+    font-weight: 500;
+}
+
+/* INPUT ACTIVE FOCUS STATES */
+.input-wrapper:focus-within {
+    border-color: #1e3a8a; /* Changed to brand Dark Blue */
+    box-shadow: 0 0 0 4px rgba(30, 58, 138, 0.12);
+}
+
+/* ================= BUTTONS ================= */
+.action-buttons {
+    display: flex;
+    margin-top: 30px;
+}
+
+.btn-register {
+    width: 100%; /* Makes button fill container nicely for login screens */
+    height: 50px;
+    padding: 0 28px;
+    border: none;
+    border-radius: 12px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    text-decoration: none;
+    transition: all 0.2s ease;
+    background: #1e3a8a; /* Changed from black to brand Dark Blue */
+    color: white;
+    box-shadow: 0 4px 14px rgba(30, 58, 138, 0.2);
+}
+
+.btn-register:hover {
+    background: #172554; /* Rich dark-blue shading on hover interaction */
+    transform: translateY(-1px);
+}
+
+/* ================= SWITCH FOOTER LINKS ================= */
+.switch-page {
+    margin-top: 28px;
+    text-align: center;
+    font-size: 14px;
+    color: #64748b;
+}
+
+.switch-page a {
+    color: #1e3a8a; /* Changed to brand Dark Blue */
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.switch-page a:hover {
+    text-decoration: underline;
+}
+
+/* ================= RESPONSIVE DESIGN ================= */
+@media(max-width: 480px){
+    body {
+        padding: 20px;
+    }
+
+    .register-card {
+        padding: 30px 20px;
+        border-radius: 20px;
+    }
+}

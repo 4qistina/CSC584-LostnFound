@@ -1,0 +1,198 @@
+/* Created on : May 27, 2026, 6:34:25 PM
+    Author     : nurai
+*/
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:'Roboto', sans-serif;
+    min-height:100vh;
+
+    background:
+        linear-gradient(
+            rgba(232,245,241,0.92),
+            rgba(232,245,241,0.92)
+        ),
+        url('../images/bg.jpg');
+
+    background-size:cover;
+    background-position:center;
+
+    color:#1f2937;
+    overflow-x:hidden;
+}
+
+/* ================= NAVBAR ================= */
+
+.navbar{
+    width:100%;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:25px 60px;
+}
+
+/* LOGO */
+.logo{
+    font-size:28px;
+    font-weight:800;
+    color:#111827;
+}
+
+.logo span{
+    color: #1e3a8a; /* Changed to Dark Blue */
+}
+
+/* NAV LINKS */
+.nav-links{
+    display:flex;
+    gap:40px;
+    list-style:none;
+}
+
+.nav-links a{
+    text-decoration:none;
+    color:#374151;
+    font-size:15px;
+    font-weight:500;
+    transition:0.3s;
+}
+
+.nav-links a:hover{
+    color:#111827;
+}
+
+/* NAV BUTTONS */
+.nav-buttons{
+    display:flex;
+    gap:12px;
+}
+
+.btn{
+    text-decoration:none;
+    padding:12px 20px;
+    border-radius:999px;
+    font-size:14px;
+    font-weight:600;
+    transition:0.3s;
+}
+
+/* REGISTER ACCOUNT BUTTON */
+.register-btn{
+    background: #1e3a8a; /* Changed to Dark Blue */
+    color:white;
+}
+
+.register-btn:hover{
+    background: #172554; /* Deep Navy Blue */
+    transform:translateY(-2px);
+}
+
+/* ================= HERO ================= */
+
+.hero{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    min-height:80vh;
+    padding:40px 20px;
+}
+
+.hero-content{
+    max-width:800px;
+}
+
+.hero-content h1{
+    font-size:72px;
+    line-height:1.1;
+    margin-bottom:30px;
+    color:#0f172a;
+}
+
+.hero-content p{
+    font-size:18px;
+    line-height:1.8;
+    color:#4b5563;
+    margin-bottom:40px;
+}
+
+/* HERO BUTTONS */
+.hero-buttons{
+    display:flex;
+    justify-content:center;
+    gap:20px;
+    flex-wrap:wrap;
+}
+
+.hero-primary,
+.hero-secondary{
+    text-decoration:none;
+    padding:16px 30px;
+    border-radius:999px;
+    font-weight:600;
+    transition:0.3s;
+}
+
+/* Student Login Button */
+.hero-primary{
+    background: #1e3a8a; /* Changed to Dark Blue */
+    color:white;
+}
+
+.hero-primary:hover{
+    background: #172554; /* Deep Navy Blue */
+    transform:translateY(-3px);
+}
+
+/* Admin Login Button */
+.hero-secondary{
+    background:white;
+    color:#111827;
+    border: 1px solid #e5e7eb;
+}
+
+.hero-secondary:hover{
+    background:#f9fafb;
+    transform:translateY(-3px);
+}
+
+/* ================= RESPONSIVE ================= */
+
+@media(max-width:900px){
+    .navbar{
+        flex-direction:column;
+        gap:20px;
+    }
+
+    .nav-links{
+        gap:20px;
+    }
+
+    .hero-content h1{
+        font-size:48px;
+    }
+}
+
+@media(max-width:600px){
+    .nav-buttons{
+        flex-direction:column;
+        width:100%;
+    }
+
+    .btn{
+        text-align:center;
+    }
+
+    .hero-content h1{
+        font-size:38px;
+    }
+
+    .hero-content p{
+        font-size:16px;
+    }
+}

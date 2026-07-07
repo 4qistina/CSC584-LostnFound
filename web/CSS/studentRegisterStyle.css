@@ -1,0 +1,205 @@
+/* ================= GLOBAL ================= */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Roboto', sans-serif;
+    background-color: #f0f6fa;
+    min-height: 100vh;
+    padding: 30px;
+    color: #1f2937;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* ================= CONTAINER ================= */
+.container {
+    width: 100%;
+    max-width: 850px;
+}
+
+/* ================= CARD ================= */
+.register-card {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 28px;
+    padding: 40px;
+    box-shadow: 0 4px 24px rgba(0, 0, 0, 0.03);
+}
+
+/* ================= COMPACT BACK LINK ELEMENT ================= */
+.back-home-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: #64748b;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 500;
+    margin-bottom: 24px;
+    transition: color 0.2s ease;
+}
+
+.back-home-link:hover {
+    color: #111827;
+}
+
+/* ================= HEADER ================= */
+.register-header {
+    margin-bottom: 32px;
+}
+
+.register-header h2 {
+    font-size: 28px;
+    font-weight: 700;
+    color: #111827;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 8px;
+}
+
+.register-header h2 i {
+    color: #1e3a8a; /* Changed to brand Dark Blue */
+}
+
+.register-header p {
+    color: #64748b;
+    font-size: 14px;
+}
+
+/* ================= FORM LAYOUT ================= */
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+}
+
+.full-width {
+    grid-column: span 2;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+}
+
+label {
+    font-size: 12px;
+    font-weight: 700;
+    color: #64748b;
+    margin-bottom: 8px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+/* INPUT BOX WRAPPER */
+.input-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+    background: #ffffff;
+    border: 1px solid #cbd5e1;
+    border-radius: 12px;
+    height: 52px;
+    padding: 0 16px;
+    transition: all 0.2s ease;
+}
+
+.input-wrapper i {
+    color: #94a3b8;
+    font-size: 16px;
+}
+
+.input-wrapper input {
+    width: 100%;
+    border: none;
+    outline: none;
+    background: transparent;
+    padding-left: 12px;
+    font-size: 14px;
+    color: #111827;
+    font-weight: 500;
+}
+
+/* FOCUS STATE CONTROLS */
+.input-wrapper:focus-within {
+    border-color: #1e3a8a; /* Changed to brand Dark Blue */
+    box-shadow: 0 0 0 4px rgba(30, 58, 138, 0.12);
+}
+
+/* ================= ACTION BUTTONS ================= */
+.action-buttons {
+    display: flex;
+    justify-content:center;
+    margin-top: 35px;
+}
+
+.btn-register {
+    height: 50px;
+    padding: 0 32px;
+    border: none;
+    border-radius: 12px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: #1e3a8a; /* Changed to brand Dark Blue */
+    color: white;
+    transition: all 0.2s ease;
+}
+
+.btn-register:hover {
+    background: #172554;
+    transform: translateY(-1px);
+}
+
+/* ================= SWITCH TEXT LINK ================= */
+.switch-page {
+    margin-top: 28px;
+    text-align: center;
+    font-size: 14px;
+    color: #64748b;
+}
+
+.switch-page a {
+    color: #1e3a8a; /* Changed to brand Dark Blue */
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.switch-page a:hover {
+    text-decoration: underline;
+}
+
+/* ================= RESPONSIVE VIEWPORTS ================= */
+@media(max-width: 768px) {
+    body {
+        padding: 20px;
+    }
+
+    .register-card {
+        padding: 30px 20px;
+        border-radius: 20px;
+    }
+
+    .form-grid {
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+
+    .full-width {
+        grid-column: span 1;
+    }
+
+    .btn-register {
+        width: 100%;
+        justify-content: center;
+    }
+}
